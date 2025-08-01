@@ -1,0 +1,27 @@
+<div class="container mt-4">
+  <h3>Dashboard Alerts</h3>
+
+  <div *ngIf="expiryAlerts.length === 0 && lowStockAlerts.length === 0">
+    <p>No alerts 🎉</p>
+  </div>
+
+  <div *ngIf="expiryAlerts.length > 0">
+    <h5 class="text-danger mt-4">⚠️ Medicines Expiring Soon</h5>
+    <ul class="list-group">
+      <li *ngFor="let med of expiryAlerts" class="list-group-item d-flex justify-content-between">
+        <span>{{ med.name }}</span>
+        <small>Expires on: {{ med.expiryDate | date }}</small>
+      </li>
+    </ul>
+  </div>
+
+  <div *ngIf="lowStockAlerts.length > 0">
+    <h5 class="text-warning mt-4">⚠️ Low Stock Medicines</h5>
+    <ul class="list-group">
+      <li *ngFor="let med of lowStockAlerts" class="list-group-item d-flex justify-content-between">
+        <span>{{ med.name }}</span>
+        <small>Quantity: {{ med.quantity }}</small>
+      </li>
+    </ul>
+  </div>
+</div>

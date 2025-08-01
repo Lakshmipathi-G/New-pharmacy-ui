@@ -1,0 +1,72 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="logo-circle">MediSync</div>
+
+    <h2 class="heading">Welcome to <strong>MediSync</strong></h2>
+    <p class="subheading">Cloud-Based Pharmacy Management Platform</p>
+
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+      <div class="form-group">
+        <label>Email or Username</label>
+        <div class="input-icon">
+          <i class="fas fa-user"></i>
+          <input
+            type="text"
+            placeholder="you@example.com"
+            name="username"
+            [(ngModel)]="loginData.username"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-icon">
+          <i class="fas fa-lock"></i>
+          <input
+            type="password"
+            placeholder="********"
+            name="password"
+            [(ngModel)]="loginData.password"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- ⭐ Added Role Selection -->
+      <div class="form-group">
+        <label>Role</label>
+        <div class="input-icon no-icon">
+          <select
+            name="role"
+            [(ngModel)]="loginData.role"
+            required
+          >
+            <option value="">Select Role</option>
+            <option value="Admin">Admin</option>
+            <option value="Pharmacist">Pharmacist</option>
+            <option value="Customer">Customer</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-options">
+        <label class="remember-me">
+          <input type="checkbox" name="rememberMe" [(ngModel)]="loginData.rememberMe" />
+          Remember me
+        </label>
+        <a routerLink="/forgot-password" class="forgot-link">Forgot your password?</a>
+      </div>
+
+      <button type="submit" class="login-btn">
+        <i class="fas fa-sign-in-alt"></i>&nbsp; Sign in
+      </button>
+    </form>
+
+    <p class="register-link">
+      Don’t have an account?
+      <a routerLink="/register">Register now</a>
+    </p>
+  </div>
+</div>

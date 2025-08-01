@@ -1,0 +1,23 @@
+<div class="container mt-5" style="max-width: 400px;">
+  <h3 class="mb-3">Register</h3>
+  <form (ngSubmit)="onRegister()">
+    <div class="mb-3">
+      <label>Username</label>
+      <input type="text" [(ngModel)]="registerData.username" name="username" class="form-control" required />
+    </div>
+    <div class="mb-3">
+      <label>Password</label>
+      <input type="password" [(ngModel)]="registerData.password" name="password" class="form-control" required />
+    </div>
+    <div class="mb-3">
+      <label>Role</label>
+      <select [(ngModel)]="registerData.role" name="role" class="form-select" required>
+        <option value="" disabled selected>Select role</option>
+        <option value="Admin">Admin</option>
+        <option value="Pharmacist">Pharmacist</option>
+        <option value="Customer">Customer</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-success w-100">Register</button>
+  </form>
+</div>

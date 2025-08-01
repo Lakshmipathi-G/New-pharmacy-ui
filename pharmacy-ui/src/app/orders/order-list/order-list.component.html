@@ -1,0 +1,19 @@
+<h2>Order List</h2>
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Medicine ID</th>
+      <th>Quantity</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let order of orders">
+      <td>{{ order.id }}</td>
+      <td>{{ order.medicineId }}</td>
+      <td>{{ order.quantity }}</td>
+      <td>{{ order.status }}</td>
+    </tr>
+  </tbody>
+</table>

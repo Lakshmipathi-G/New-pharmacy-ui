@@ -1,0 +1,9 @@
+<h2>Upload Prescription</h2>
+
+<label>Customer Name:</label>
+<input type="text" [(ngModel)]="customerName" /><br /><br />
+
+<label>Select File:</label>
+<input type="file" (change)="onFileChange($event)" /><br /><br />
+
+<button (click)="upload()">Upload</button>

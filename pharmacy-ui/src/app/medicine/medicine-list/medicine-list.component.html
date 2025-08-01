@@ -1,0 +1,26 @@
+<div class="container mt-4">
+  <h3>Medicine Inventory</h3>
+  <button class="btn btn-primary mb-3" (click)="addNew()">Add Medicine</button>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Quantity</th>
+        <th>Expiry Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let med of medicines">
+        <td>{{ med.name }}</td>
+        <td>{{ med.quantity }}</td>
+        <td>{{ med.expiryDate | date }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning" (click)="editMedicine(med)">Edit</button>
+          <button class="btn btn-sm btn-danger ms-2" (click)="deleteMedicine(med.id!)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

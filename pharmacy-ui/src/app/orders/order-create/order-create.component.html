@@ -1,0 +1,13 @@
+<h2>Place New Order</h2>
+
+<form (ngSubmit)="submit()">
+  <label>Medicine ID:
+    <input type="number" [(ngModel)]="order.medicineId" name="medicineId" required />
+  </label>
+  <br /><br />
+  <label>Quantity:
+    <input type="number" [(ngModel)]="order.quantity" name="quantity" min="1" required />
+  </label>
+  <br /><br />
+  <button type="submit">Place Order</button>
+</form>
